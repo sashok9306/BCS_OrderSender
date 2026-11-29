@@ -44,6 +44,8 @@ private slots:
 
     void on_DeleteInstrumment_clicked();
 
+    void on_tabWidget_currentChanged(int index);
+
 private:
     Ui::MainWindow *ui;
     Instrument *CurrentInstrument;

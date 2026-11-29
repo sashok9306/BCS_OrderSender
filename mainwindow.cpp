@@ -329,3 +329,10 @@ void MainWindow::on_DeleteInstrumment_clicked()
     ui->Instrumments->removeItem(ui->Instrumments->currentIndex());
 }
 
+
+void MainWindow::on_tabWidget_currentChanged(int index)
+{
+    if(index)
+        BCS.GetOrders();
+}
+

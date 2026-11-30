@@ -326,6 +326,7 @@ void MainWindow::on_DeleteInstrumment_clicked()
 {
     if(ui->Instrumments->count()<=1)
         return;
+    //delete ControlledInstrumments.take(ui->Instrumments->currentText());
     ui->Instrumments->removeItem(ui->Instrumments->currentIndex());
 }
 
@@ -333,6 +334,12 @@ void MainWindow::on_DeleteInstrumment_clicked()
 void MainWindow::on_tabWidget_currentChanged(int index)
 {
     if(index)
+    {
         BCS.GetOrders();
+        foreach (OrderWidget*OrderWidget, WidgetOrderControll) {
+            delete OrderWidget->GetItem();
+            delete OrderWidget;
+        }
+    }
 }
 

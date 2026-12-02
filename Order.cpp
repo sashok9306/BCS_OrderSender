@@ -58,3 +58,27 @@ QListWidgetItem *OrderWidget::GetItem()
     return item;
 }
 
+
+void OrderWidget::on_Price_returnPressed()
+{
+    on_Ok_clicked();
+}
+
+
+void OrderWidget::on_Vol_returnPressed()
+{
+    on_Ok_clicked();
+}
+
+
+void OrderWidget::on_offset_returnPressed()
+{
+    on_Ok_clicked();
+}
+
+
+void OrderWidget::on_Spread_returnPressed()
+{
+    on_Ok_clicked();
+}
+

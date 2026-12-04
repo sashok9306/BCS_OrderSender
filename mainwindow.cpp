@@ -1,7 +1,7 @@
 ﻿#include "mainwindow.h"
 #include "ClassCodeDialog.h"
 #include "ui_mainwindow.h"
-#define VERSION "v1.2.1"
+#define VERSION "v1.2.2"
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)

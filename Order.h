@@ -19,9 +19,9 @@ public:
     ~OrderWidget();
 
 private slots:
+    void Send();
     void on_Cancel_clicked();
 
-    void on_Ok_clicked();
     void on_Price_returnPressed();
 
     void on_Vol_returnPressed();
@@ -29,6 +29,8 @@ private slots:
     void on_offset_returnPressed();
 
     void on_Spread_returnPressed();
+
+    void on_Change_clicked();
 
 public slots:
     MoexOrder GetOrder();

@@ -38,15 +38,17 @@ OrderWidget::~OrderWidget()
     delete ui;
 }
 
+void OrderWidget::Send()
+{
+    emit OrderChange(_ORDER,ui->Price->value(),ui->offset->value(),ui->Spread->value(),ui->Vol->value());
+
+}
+
 void OrderWidget::on_Cancel_clicked()
 {
     emit OrderCancel(_ORDER);
 }
 
-void OrderWidget::on_Ok_clicked()
-{
-    emit OrderChange(_ORDER,ui->Price->value(),ui->offset->value(),ui->Spread->value(),ui->Vol->value());
-}
 
 MoexOrder OrderWidget::GetOrder()
 {
@@ -61,24 +63,34 @@ QListWidgetItem *OrderWidget::GetItem()
 
 void OrderWidget::on_Price_returnPressed()
 {
-    on_Ok_clicked();
+    Send();
 }
 
 
 void OrderWidget::on_Vol_returnPressed()
 {
-    on_Ok_clicked();
+    Send();
 }
 
 
 void OrderWidget::on_offset_returnPressed()
 {
-    on_Ok_clicked();
+    Send();
 }
 
 
 void OrderWidget::on_Spread_returnPressed()
 {
-    on_Ok_clicked();
+    Send();
+}
+
+
+void OrderWidget::on_Change_clicked()
+{
+
+    if(_ORDER.Op==BUY)
+        emit OrderChange(_ORDER,_ORDER.Price+1,ui->offset->value(),ui->Spread->value(),ui->Vol->value());
+    else
+        emit OrderChange(_ORDER,_ORDER.Price-1,ui->offset->value(),ui->Spread->value(),ui->Vol->value());
 }
 

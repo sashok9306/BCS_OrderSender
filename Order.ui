@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>365</width>
-    <height>74</height>
+    <width>422</width>
+    <height>90</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -79,7 +79,7 @@
         <double>99999999.000000000000000</double>
        </property>
        <property name="singleStep">
-        <double>0.500000000000000</double>
+        <double>1.000000000000000</double>
        </property>
       </widget>
      </item>
@@ -195,14 +195,14 @@
    <item>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <widget class="QPushButton" name="Ok">
+      <widget class="QPushButton" name="Change">
        <property name="font">
         <font>
          <pointsize>7</pointsize>
         </font>
        </property>
        <property name="text">
-        <string>Принять</string>
+        <string>Ближе к исполнению</string>
        </property>
       </widget>
      </item>

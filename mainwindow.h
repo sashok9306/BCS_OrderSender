@@ -45,6 +45,9 @@ private slots:
     void on_DeleteInstrumment_clicked();
 
     void on_tabWidget_currentChanged(int index);
+    void ClearAllOrderWidgets();
+
+    void on_CancelOrders_clicked();
 
 private:
     Ui::MainWindow *ui;

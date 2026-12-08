@@ -1,7 +1,7 @@
 ﻿#include "mainwindow.h"
 #include "ClassCodeDialog.h"
 #include "ui_mainwindow.h"
-#define VERSION "v1.2.2"
+#define VERSION "v1.2.3"
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -15,15 +15,10 @@ MainWindow::MainWindow(QWidget *parent)
     connect(&BCS, &StockConnector::MessageEvent, this, &MainWindow::PrintLog,Qt::QueuedConnection);
     //connect(&CurrentInstrument, &Instrument::CurrentOrdersRecived, this, &MainWindow::OrdersRecived,Qt::QueuedConnection);
 
-    //ui->ClassCode->addItem("Фьючерс","SPBFUT");
-    //ui->ClassCode->addItem("Опцион","SPBOPT");
     LoadSettings();
     BCS.SetRefrashToken(GlobalToken);
     BCS.Connect();
 
-    //InstForOpenOrders=new Instrument();
-    //InstForOpenOrders->SetParam(ui->OptName->text(),ui->ClassCode->currentData(Qt::UserRole).toString());
-    //BCS.GetOrders(*InstForOpenOrders);
 
 
 }
@@ -111,7 +106,6 @@ void MainWindow::SaveSettings()
     Param.setValue("Spread",ui->spread->value());
     Param.setValue("Offset",ui->Offset->value());
     Param.setValue("Token",GlobalToken);
-    ui->OrderType->setCurrentIndex(Param.value("OrderType", 0).toUInt());
     Param.sync();
 }
 
@@ -216,7 +210,7 @@ void MainWindow::OrderUpdate(MoexOrder UpOrder)
     }
     if(UpOrder.State==PART_COMPLEATE)
     {
-        OrderWidget*OrderWidget=WidgetOrderControll.take(UpOrder.MoexOrderID);
+        OrderWidget*OrderWidget=WidgetOrderControll.value(UpOrder.MoexOrderID);
         if(!OrderWidget)
             return;
         OrderWidget->UpdateOrderData(UpOrder);
@@ -277,19 +271,7 @@ void MainWindow::on_VolumeType_currentIndexChanged(int index)
 void MainWindow::on_Instrumments_currentIndexChanged(int index)
 {
 
-    WidgetOrderControll.clear();
-    while (ui->OrderList->count() > 0)
-    {
-        // Получаем item и виджет
-        QListWidgetItem *item = ui->OrderList->item(0);
-        QWidget *widget = ui->OrderList->itemWidget(item);
-
-        // Удаляем item (QListWidget очистит связи)
-        delete item;
-        // Удаляем виджет (можно delete, потому что мы НЕ внутри сигнала виджета)
-        if (widget)
-            delete widget;
-    }
+    ClearAllOrderWidgets();
     // добавление нового инструмммента в отслеживаемые
     if(ControlledInstrumments.value(ui->Instrumments->currentText())==nullptr)
     {
@@ -335,11 +317,26 @@ void MainWindow::on_tabWidget_currentChanged(int index)
 {
     if(index)
     {
+        ClearAllOrderWidgets();
         BCS.GetOrders();
-        foreach (OrderWidget*OrderWidget, WidgetOrderControll) {
-            delete OrderWidget->GetItem();
-            delete OrderWidget;
-        }
+
     }
+}
+
+// 1. Добавьте вспомогательный метод для полной очистки виджетов ордеров
+void MainWindow::ClearAllOrderWidgets()
+{
+    // Безопасно удаляем все виджеты и элементы списка
+    foreach (OrderWidget*OrderWidget, WidgetOrderControll) {
+        delete OrderWidget->GetItem();
+        delete OrderWidget;
+    }
+    WidgetOrderControll.clear();      // Очищаем хэш-таблицу
+    ui->OrderList->clear();           // Дополнительная гарантия очистки UI
+}
+void MainWindow::on_CancelOrders_clicked()
+{
+    if(ControlledInstrumments.value(ui->Instrumments->currentText())!=nullptr)
+        ControlledInstrumments[ui->Instrumments->currentText()]->DeleteOrders();
 }
 

@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>577</width>
+    <width>598</width>
     <height>429</height>
    </rect>
   </property>
@@ -16,7 +16,7 @@
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout_2">
     <item>
-     <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,3,0">
+     <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,3,0,0">
       <item>
        <widget class="QLabel" name="label">
         <property name="text">
@@ -34,6 +34,13 @@
         </property>
         <property name="currentText">
          <string>SiZ6</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="CancelOrders">
+        <property name="text">
+         <string>Снять заявки</string>
         </property>
        </widget>
       </item>

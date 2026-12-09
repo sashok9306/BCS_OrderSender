@@ -289,6 +289,7 @@ void MainWindow::on_Instrumments_currentIndexChanged(int index)
         BCS.GetOrders();
         BCS.GetPositions();
     }
+    ui->CurrentPrice->setValue(0);
 }
 
 
@@ -321,6 +322,7 @@ void MainWindow::on_tabWidget_currentChanged(int index)
         ClearAllOrderWidgets();
         BCS.GetOrders();
         BCS.GetPositions();
+        ui->CurrentPrice->setValue(0);
 
     }
 }

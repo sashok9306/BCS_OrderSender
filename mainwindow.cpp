@@ -1,7 +1,7 @@
 ﻿#include "mainwindow.h"
 #include "ClassCodeDialog.h"
 #include "ui_mainwindow.h"
-#define VERSION "v1.2.3"
+#define VERSION "v1.2.4"
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -18,9 +18,6 @@ MainWindow::MainWindow(QWidget *parent)
     LoadSettings();
     BCS.SetRefrashToken(GlobalToken);
     BCS.Connect();
-
-
-
 }
 
 void MainWindow::PrintLog(QString Message)
@@ -54,6 +51,7 @@ void MainWindow::LoadSettings()
             ControlledInstrumments[Ticker]=BCS.CreateInstrument(Ticker,ClassCode);
             connect(ControlledInstrumments[Ticker],&Instrument::CurrentOrders,this,&MainWindow::OrdersRecive,Qt::QueuedConnection);
             connect(ControlledInstrumments[Ticker],&Instrument::NewOrderState,this,&MainWindow::OrderUpdate,Qt::QueuedConnection);
+            connect(ControlledInstrumments[Ticker],&Instrument::PositionPrice,this,&MainWindow::PriceRecived,Qt::QueuedConnection);
             ui->Instrumments->addItem(Ticker,ClassCode);
         }
     }
@@ -284,10 +282,13 @@ void MainWindow::on_Instrumments_currentIndexChanged(int index)
         ControlledInstrumments[ui->Instrumments->currentText()]=BCS.CreateInstrument(ui->Instrumments->currentText(),ui->Instrumments->currentData(Qt::UserRole).toString());
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::CurrentOrders,this,&MainWindow::OrdersRecive,Qt::QueuedConnection);
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::NewOrderState,this,&MainWindow::OrderUpdate,Qt::QueuedConnection);
+        connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::PositionPrice,this,&MainWindow::PriceRecived,Qt::QueuedConnection);
     }
     else
-        // перезапросим ордера на всякий случай, так как поменяли инструммент(если инструммент добавили то запрос ордеров происходит автоматически
+    {// перезапросим ордера на всякий случай, так как поменяли инструммент(если инструммент добавили то запрос ордеров происходит автоматически
         BCS.GetOrders();
+        BCS.GetPositions();
+    }
 }
 
 
@@ -319,6 +320,7 @@ void MainWindow::on_tabWidget_currentChanged(int index)
     {
         ClearAllOrderWidgets();
         BCS.GetOrders();
+        BCS.GetPositions();
 
     }
 }
@@ -338,5 +340,15 @@ void MainWindow::on_CancelOrders_clicked()
 {
     if(ControlledInstrumments.value(ui->Instrumments->currentText())!=nullptr)
         ControlledInstrumments[ui->Instrumments->currentText()]->DeleteOrders();
+}
+
+void MainWindow::PriceRecived(double price)
+{
+    Instrument* InstrumentSender=qobject_cast<Instrument*>(sender());
+    if(InstrumentSender==nullptr)
+        return;
+    if(InstrumentSender->GetTicker()!=ui->Instrumments->currentText())
+        return;
+    ui->CurrentPrice->setValue(price);
 }
 

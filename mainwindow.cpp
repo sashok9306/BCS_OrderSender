@@ -290,6 +290,7 @@ void MainWindow::on_Instrumments_currentIndexChanged(int index)
         BCS.GetPositions();
     }
     ui->CurrentPrice->setValue(0);
+    ui->CurrentVolumePos->setValue(0);
 }
 
 
@@ -321,10 +322,10 @@ void MainWindow::on_tabWidget_currentChanged(int index)
     {
         ClearAllOrderWidgets();
         BCS.GetOrders();
-        BCS.GetPositions();
-        ui->CurrentPrice->setValue(0);
-
     }
+    BCS.GetPositions();
+    ui->CurrentPrice->setValue(0);
+    ui->CurrentVolumePos->setValue(0);
 }
 
 // 1. Добавьте вспомогательный метод для полной очистки виджетов ордеров
@@ -344,7 +345,7 @@ void MainWindow::on_CancelOrders_clicked()
         ControlledInstrumments[ui->Instrumments->currentText()]->DeleteOrders();
 }
 
-void MainWindow::PriceRecived(double price)
+void MainWindow::PriceRecived(double volume, double price)
 {
     Instrument* InstrumentSender=qobject_cast<Instrument*>(sender());
     if(InstrumentSender==nullptr)
@@ -352,5 +353,6 @@ void MainWindow::PriceRecived(double price)
     if(InstrumentSender->GetTicker()!=ui->Instrumments->currentText())
         return;
     ui->CurrentPrice->setValue(price);
+    ui->CurrentVolumePos->setValue(volume);
 }
 

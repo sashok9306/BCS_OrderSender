@@ -16,7 +16,7 @@
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout_2">
     <item>
-     <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,3,0,0,0">
+     <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,3,0,0,0,0">
       <item>
        <widget class="QLabel" name="label">
         <property name="text">
@@ -34,6 +34,22 @@
         </property>
         <property name="currentText">
          <string>SiZ6</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSpinBox" name="CurrentVolumePos">
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
+        <property name="minimum">
+         <number>-999999</number>
+        </property>
+        <property name="maximum">
+         <number>9999999</number>
         </property>
        </widget>
       </item>

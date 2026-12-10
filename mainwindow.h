@@ -48,7 +48,7 @@ private slots:
     void ClearAllOrderWidgets();
 
     void on_CancelOrders_clicked();
-    void PriceRecived(double price);
+    void PriceRecived(double volume,double price);
 private:
     Ui::MainWindow *ui;
     Instrument *CurrentInstrument;

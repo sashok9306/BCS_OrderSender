@@ -1,7 +1,7 @@
 ﻿#include "mainwindow.h"
 #include "ClassCodeDialog.h"
 #include "ui_mainwindow.h"
-#define VERSION "v1.2.4"
+#define VERSION "v1.2.5"
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -197,22 +197,6 @@ void MainWindow::OrderUpdate(MoexOrder UpOrder)
         return;
     if(InstrumentSender->GetTicker()!=ui->Instrumments->currentText())
         return;
-    if(UpOrder.State==CANCELED||UpOrder.State==COMPLEATE)
-    {
-        OrderWidget*OrderWidget=WidgetOrderControll.take(UpOrder.MoexOrderID);
-        if(!OrderWidget)
-            return;
-        delete OrderWidget->GetItem();
-        delete OrderWidget;
-
-    }
-    if(UpOrder.State==PART_COMPLEATE)
-    {
-        OrderWidget*OrderWidget=WidgetOrderControll.value(UpOrder.MoexOrderID);
-        if(!OrderWidget)
-            return;
-        OrderWidget->UpdateOrderData(UpOrder);
-    }
     // если ордер новый, нужно посчитать куда его запихнуть
     // в списке ордеров и в списке виджетов они все отсортированы
     // надо пробежать по списку и найти куда вставить
@@ -235,6 +219,22 @@ void MainWindow::OrderUpdate(MoexOrder UpOrder)
         }
         CreateWidgetInOrderList(ui->OrderList->count(),UpOrder);
     }
+    BCS.GetTrades(InstrumentSender);
+    if(UpOrder.State==CANCELED||UpOrder.State==COMPLEATE)
+    {
+        OrderWidget*OrderWidget=WidgetOrderControll.take(UpOrder.MoexOrderID);
+        if(!OrderWidget)
+            return;
+        delete OrderWidget->GetItem();
+        delete OrderWidget;
+    }
+    if(UpOrder.State==PART_COMPLEATE)
+    {
+        OrderWidget*OrderWidget=WidgetOrderControll.value(UpOrder.MoexOrderID);
+        if(!OrderWidget)
+            return;
+        OrderWidget->UpdateOrderData(UpOrder);
+    }
 }
 
 void MainWindow::OrdersRecive(QHash<QString,MoexOrder> orders)
@@ -254,7 +254,6 @@ void MainWindow::OrdersRecive(QHash<QString,MoexOrder> orders)
         MoexOrder order=PrintOrders.at(i);
         CreateWidgetInOrderList(i,order);
     }
-
 }
 
 
@@ -268,7 +267,6 @@ void MainWindow::on_VolumeType_currentIndexChanged(int index)
 
 void MainWindow::on_Instrumments_currentIndexChanged(int index)
 {
-
     ClearAllOrderWidgets();
     // добавление нового инструмммента в отслеживаемые
     if(ControlledInstrumments.value(ui->Instrumments->currentText())==nullptr)
@@ -287,8 +285,8 @@ void MainWindow::on_Instrumments_currentIndexChanged(int index)
     else
     {// перезапросим ордера на всякий случай, так как поменяли инструммент(если инструммент добавили то запрос ордеров происходит автоматически
         BCS.GetOrders();
-        BCS.GetPositions();
     }
+    BCS.GetTrades(ControlledInstrumments[ui->Instrumments->currentText()]);
     ui->CurrentPrice->setValue(0);
     ui->CurrentVolumePos->setValue(0);
 }
@@ -323,7 +321,7 @@ void MainWindow::on_tabWidget_currentChanged(int index)
         ClearAllOrderWidgets();
         BCS.GetOrders();
     }
-    BCS.GetPositions();
+    BCS.GetTrades(ControlledInstrumments[ui->Instrumments->currentText()]);
     ui->CurrentPrice->setValue(0);
     ui->CurrentVolumePos->setValue(0);
 }

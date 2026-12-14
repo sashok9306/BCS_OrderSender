@@ -49,6 +49,7 @@ private slots:
 
     void on_CancelOrders_clicked();
     void PriceRecived(double volume,double price);
+    void NewBook(double ASK,double BID);
 private:
     Ui::MainWindow *ui;
     Instrument *CurrentInstrument;

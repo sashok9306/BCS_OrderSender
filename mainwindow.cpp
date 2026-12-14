@@ -52,6 +52,7 @@ void MainWindow::LoadSettings()
             connect(ControlledInstrumments[Ticker],&Instrument::CurrentOrders,this,&MainWindow::OrdersRecive,Qt::QueuedConnection);
             connect(ControlledInstrumments[Ticker],&Instrument::NewOrderState,this,&MainWindow::OrderUpdate,Qt::QueuedConnection);
             connect(ControlledInstrumments[Ticker],&Instrument::PositionPrice,this,&MainWindow::PriceRecived,Qt::QueuedConnection);
+            connect(ControlledInstrumments[Ticker],&Instrument::NewBook,this,&MainWindow::NewBook,Qt::QueuedConnection);
             ui->Instrumments->addItem(Ticker,ClassCode);
         }
     }
@@ -281,6 +282,7 @@ void MainWindow::on_Instrumments_currentIndexChanged(int index)
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::CurrentOrders,this,&MainWindow::OrdersRecive,Qt::QueuedConnection);
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::NewOrderState,this,&MainWindow::OrderUpdate,Qt::QueuedConnection);
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::PositionPrice,this,&MainWindow::PriceRecived,Qt::QueuedConnection);
+        connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::NewBook,this,&MainWindow::NewBook,Qt::QueuedConnection);
     }
     else
     {// перезапросим ордера на всякий случай, так как поменяли инструммент(если инструммент добавили то запрос ордеров происходит автоматически
@@ -352,5 +354,16 @@ void MainWindow::PriceRecived(double volume, double price)
         return;
     ui->CurrentPrice->setValue(price);
     ui->CurrentVolumePos->setValue(volume);
+}
+
+void MainWindow::NewBook(double ASK, double BID)
+{
+    Instrument* InstrumentSender=qobject_cast<Instrument*>(sender());
+    if(InstrumentSender==nullptr)
+        return;
+    if(InstrumentSender->GetTicker()!=ui->Instrumments->currentText())
+        return;
+    ui->ASK->setValue(ASK);
+    ui->BID->setValue(BID);
 }
 

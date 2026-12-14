@@ -14,7 +14,7 @@
    <string>Лимитки на FORTS</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="verticalLayout_6">
+   <layout class="QVBoxLayout" name="verticalLayout_7">
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout">
       <item>
@@ -33,15 +33,9 @@
          </widget>
         </item>
         <item>
-         <widget class="QPushButton" name="DeleteInstrumment">
-          <property name="maximumSize">
-           <size>
-            <width>999</width>
-            <height>16777215</height>
-           </size>
-          </property>
+         <widget class="QPushButton" name="InsertOnAndroid">
           <property name="text">
-           <string>Удалить</string>
+           <string>Добавить</string>
           </property>
          </widget>
         </item>
@@ -126,11 +120,28 @@
        </layout>
       </item>
       <item>
-       <widget class="QPushButton" name="CancelOrders">
-        <property name="text">
-         <string>Снять заявки</string>
-        </property>
-       </widget>
+       <layout class="QVBoxLayout" name="verticalLayout_6">
+        <item>
+         <widget class="QPushButton" name="DeleteInstrumment">
+          <property name="maximumSize">
+           <size>
+            <width>999</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Удалить</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="CancelOrders">
+          <property name="text">
+           <string>Снять заявки</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </item>

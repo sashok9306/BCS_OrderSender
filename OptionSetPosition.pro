@@ -35,4 +35,4 @@ ANDROID_PERMISSIONS = \
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
-android: include(D:/Qt/Tools/OpenSslAndroid/openssl.pri)
+android: include(D:\Qt\Tools\android_openssl\openssl.pri)

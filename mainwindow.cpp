@@ -1,14 +1,18 @@
 ﻿#include "mainwindow.h"
 #include "ClassCodeDialog.h"
 #include "ui_mainwindow.h"
-#define VERSION "v1.2.5"
+#define VERSION "v1.2.6"
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
     QCoreApplication::setApplicationVersion(VERSION);
-
+#ifdef Q_OS_ANDROID
+    ui->InsertOnAndroid->setVisible(true);
+#else
+    ui->InsertOnAndroid->setVisible(false);
+#endif
     setWindowTitle("Лимитки на срочный рынок "+QCoreApplication::applicationVersion());
     connect(&TimForSendPos,&QTimer::timeout,this,&MainWindow::SendOrder);
 
@@ -64,6 +68,9 @@ void MainWindow::LoadSettings()
     on_VolumeType_currentIndexChanged(Param.value("VolumeType", 1).toUInt());
     ui->OrderType->setCurrentIndex(Param.value("OrderType", 0).toUInt());
     on_OrderType_currentIndexChanged(Param.value("OrderType", 0).toUInt());
+    int InstIndex=Param.value("InstIndex", 0).toUInt();
+    if(InstIndex<ui->Instrumments->count())
+        ui->Instrumments->setCurrentIndex(InstIndex);
     ui->spread->setValue(Param.value("Spread", 0).toDouble());
     ui->Offset->setValue(Param.value("Offset", 0).toDouble());
     GlobalToken=Param.value("Token","").toString();
@@ -105,6 +112,7 @@ void MainWindow::SaveSettings()
     Param.setValue("Spread",ui->spread->value());
     Param.setValue("Offset",ui->Offset->value());
     Param.setValue("Token",GlobalToken);
+    Param.setValue("InstIndex",ui->Instrumments->currentIndex());
     Param.sync();
 }
 
@@ -272,7 +280,7 @@ void MainWindow::on_Instrumments_currentIndexChanged(int index)
     // добавление нового инструмммента в отслеживаемые
     if(ControlledInstrumments.value(ui->Instrumments->currentText())==nullptr)
     {
-        ClassCodeDialog Dialog;
+        ClassCodeDialog Dialog(this);
         Dialog.setModal(true);
         Dialog.show();
         Dialog.exec();
@@ -283,6 +291,7 @@ void MainWindow::on_Instrumments_currentIndexChanged(int index)
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::NewOrderState,this,&MainWindow::OrderUpdate,Qt::QueuedConnection);
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::PositionPrice,this,&MainWindow::PriceRecived,Qt::QueuedConnection);
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::NewBook,this,&MainWindow::NewBook,Qt::QueuedConnection);
+        SaveSettings();
     }
     else
     {// перезапросим ордера на всякий случай, так как поменяли инструммент(если инструммент добавили то запрос ордеров происходит автоматически
@@ -365,5 +374,25 @@ void MainWindow::NewBook(double ASK, double BID)
         return;
     ui->ASK->setValue(ASK);
     ui->BID->setValue(BID);
+}
+
+
+void MainWindow::on_InsertOnAndroid_clicked()
+{
+    if(ControlledInstrumments.value(ui->Instrumments->currentText())==nullptr)
+    {
+        ClassCodeDialog Dialog(this);
+        Dialog.setModal(true);
+        Dialog.show();
+        Dialog.exec();
+        //ui->Instrumments->setItemData(ui->Instrumments->currentIndex(),Dialog.ClassCode,Qt::UserRole);
+        ControlledInstrumments[ui->Instrumments->currentText()]=BCS.CreateInstrument(ui->Instrumments->currentText(),ui->Instrumments->currentData(Qt::UserRole).toString());
+        connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::CurrentOrders,this,&MainWindow::OrdersRecive,Qt::QueuedConnection);
+        connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::NewOrderState,this,&MainWindow::OrderUpdate,Qt::QueuedConnection);
+        connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::PositionPrice,this,&MainWindow::PriceRecived,Qt::QueuedConnection);
+        connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::NewBook,this,&MainWindow::NewBook,Qt::QueuedConnection);
+        ui->Instrumments->addItem(ui->Instrumments->currentText(),Dialog.ClassCode);
+        SaveSettings();
+    }
 }
 

@@ -36,12 +36,14 @@ MainWindow::~MainWindow()
 
 void MainWindow::LoadSettings()
 {
-#ifndef Q_OS_ANDROID
+#ifdef Q_OS_IOS
+    QSettings Param("MakarovDeveloper","LimitSender");
+#elif Q_OS_ANDROID
+    QSettings Param("MakarovDeveloper","LimitSender");
+#else
     QString ProgDir=QApplication::applicationDirPath();
     QString FileName=QDir(ProgDir).filePath("Config.txt");
     QSettings Param(FileName,QSettings::IniFormat);
-#else
-    QSettings Param("MakarovDeveloper","LimitSender");
 #endif
 
     QStringList Tickers=Param.value("Tickers").toStringList();
@@ -87,12 +89,14 @@ void MainWindow::LoadSettings()
 
 void MainWindow::SaveSettings()
 {
-#ifndef Q_OS_ANDROID
+#ifdef Q_OS_IOS
+    QSettings Param("MakarovDeveloper","LimitSender");
+#elif Q_OS_ANDROID
+    QSettings Param("MakarovDeveloper","LimitSender");
+#else
     QString ProgDir=QApplication::applicationDirPath();
     QString FileName=QDir(ProgDir).filePath("Config.txt");
     QSettings Param(FileName,QSettings::IniFormat);
-#else
-    QSettings Param("MakarovDeveloper","LimitSender");
 #endif
     Param.setValue("Application","Размещение Лимиток");
 

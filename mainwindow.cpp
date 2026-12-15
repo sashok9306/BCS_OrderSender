@@ -27,6 +27,7 @@ MainWindow::MainWindow(QWidget *parent)
 void MainWindow::PrintLog(QString Message)
 {
     qDebug()<<QDateTime::currentDateTime().toString("hh.mm.ss: ") + Message;
+    ui->statusBar->showMessage(Message,1000);
 }
 MainWindow::~MainWindow()
 {
@@ -289,7 +290,6 @@ void MainWindow::on_Instrumments_currentIndexChanged(int index)
         Dialog.show();
         Dialog.exec();
         ui->Instrumments->setItemData(ui->Instrumments->currentIndex(),Dialog.ClassCode,Qt::UserRole);
-        QString tmp=ui->Instrumments->currentData(Qt::UserRole).toString();
         ControlledInstrumments[ui->Instrumments->currentText()]=BCS.CreateInstrument(ui->Instrumments->currentText(),ui->Instrumments->currentData(Qt::UserRole).toString());
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::CurrentOrders,this,&MainWindow::OrdersRecive,Qt::QueuedConnection);
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::NewOrderState,this,&MainWindow::OrderUpdate,Qt::QueuedConnection);
@@ -304,6 +304,8 @@ void MainWindow::on_Instrumments_currentIndexChanged(int index)
     BCS.GetTrades(ControlledInstrumments[ui->Instrumments->currentText()]);
     ui->CurrentPrice->setValue(0);
     ui->CurrentVolumePos->setValue(0);
+    ui->ASK->setValue(0);
+    ui->BID->setValue(0);
 }
 
 
@@ -397,6 +399,8 @@ void MainWindow::on_InsertOnAndroid_clicked()
         connect(ControlledInstrumments[ui->Instrumments->currentText()],&Instrument::NewBook,this,&MainWindow::NewBook,Qt::QueuedConnection);
         ui->Instrumments->addItem(ui->Instrumments->currentText(),Dialog.ClassCode);
         SaveSettings();
+        ui->ASK->setValue(0);
+        ui->BID->setValue(0);
     }
 }
 

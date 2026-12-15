@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>598</width>
-    <height>490</height>
+    <height>497</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -21,6 +21,9 @@
        <layout class="QVBoxLayout" name="verticalLayout_2">
         <item>
          <widget class="QComboBox" name="Instrumments">
+          <property name="whatsThis">
+           <string>Поле ввода или выбора инструмента</string>
+          </property>
           <property name="layoutDirection">
            <enum>Qt::LayoutDirection::LeftToRight</enum>
           </property>
@@ -34,6 +37,9 @@
         </item>
         <item>
          <widget class="QPushButton" name="InsertOnAndroid">
+          <property name="whatsThis">
+           <string>Добавить инструмент</string>
+          </property>
           <property name="text">
            <string>Добавить</string>
           </property>
@@ -45,6 +51,9 @@
        <layout class="QVBoxLayout" name="verticalLayout_5">
         <item>
          <widget class="QSpinBox" name="CurrentVolumePos">
+          <property name="whatsThis">
+           <string>Текущая позиция</string>
+          </property>
           <property name="alignment">
            <set>Qt::AlignmentFlag::AlignCenter</set>
           </property>
@@ -61,6 +70,9 @@
         </item>
         <item>
          <widget class="QDoubleSpinBox" name="CurrentPrice">
+          <property name="whatsThis">
+           <string>Средняя цена на лот</string>
+          </property>
           <property name="alignment">
            <set>Qt::AlignmentFlag::AlignCenter</set>
           </property>
@@ -81,6 +93,9 @@
        <layout class="QVBoxLayout" name="verticalLayout_4">
         <item>
          <widget class="QDoubleSpinBox" name="ASK">
+          <property name="whatsThis">
+           <string>Цена АСК</string>
+          </property>
           <property name="styleSheet">
            <string notr="true">background-color: rgb(255, 0, 0);</string>
           </property>
@@ -100,6 +115,9 @@
         </item>
         <item>
          <widget class="QDoubleSpinBox" name="BID">
+          <property name="whatsThis">
+           <string>Цена БИД</string>
+          </property>
           <property name="styleSheet">
            <string notr="true">background-color: rgb(0, 255, 0);</string>
           </property>
@@ -129,6 +147,9 @@
             <height>16777215</height>
            </size>
           </property>
+          <property name="whatsThis">
+           <string>Удалить инструмент</string>
+          </property>
           <property name="text">
            <string>Удалить</string>
           </property>
@@ -136,6 +157,9 @@
         </item>
         <item>
          <widget class="QPushButton" name="CancelOrders">
+          <property name="whatsThis">
+           <string>Снять заявки инструмента</string>
+          </property>
           <property name="text">
            <string>Снять заявки</string>
           </property>
@@ -367,6 +391,7 @@
     </item>
    </layout>
   </widget>
+  <widget class="QStatusBar" name="statusBar"/>
  </widget>
  <tabstops>
   <tabstop>OrderType</tabstop>
